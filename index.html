@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compound Nouns in English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --navy: #0f1f3d;
+        --navy-mid: #1a3260;
+        --amber: #f59e0b;
+        --amber-light: #fde68a;
+        --teal: #0d9488;
+        --teal-light: #99f6e4;
+        --rose: #e11d48;
+        --white: #ffffff;
+        --off-white: #f8f7f4;
+        --gray-light: #f1f0ec;
+        --gray-mid: #9ca3af;
+        --text: #1c1917;
+        --text-muted: #6b7280;
+        --card-shadow: 0 4px 24px rgba(15, 31, 61, 0.1);
+        --card-shadow-hover: 0 12px 40px rgba(15, 31, 61, 0.18);
+        --radius: 18px;
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--off-white);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background: var(--navy);
+        position: relative;
+        overflow: hidden;
+        padding: 80px 24px 90px;
+        text-align: center;
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse 60% 80% at 20% 50%,
+            rgba(245, 158, 11, 0.12) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 50% 60% at 80% 30%,
+            rgba(13, 148, 136, 0.1) 0%,
+            transparent 70%
+          );
+        pointer-events: none;
+      }
+      .header-inner {
+        position: relative;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .header-tag {
+        display: inline-block;
+        background: rgba(245, 158, 11, 0.18);
+        color: var(--amber);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 50px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+      header h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        color: var(--white);
+        line-height: 1.15;
+        margin-bottom: 18px;
+        font-weight: 900;
+      }
+      header h1 span {
+        color: var(--amber);
+      }
+      header p {
+        font-size: 1.15rem;
+        color: rgba(255, 255, 255, 0.65);
+        font-weight: 300;
+        max-width: 500px;
+        margin: 0 auto 32px;
+      }
+      .header-stats {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .stat {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 14px 24px;
+        min-width: 110px;
+      }
+      .stat-number {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        color: var(--amber);
+        font-weight: 700;
+      }
+      .stat-label {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.5);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      /* ── NAV TABS ── */
+      .nav-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        padding: 28px 20px;
+        flex-wrap: wrap;
+        background: var(--white);
+        border-bottom: 1px solid #e5e7eb;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      }
+      .nav-tab {
+        padding: 9px 22px;
+        border-radius: 50px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1.5px solid #e5e7eb;
+        background: transparent;
+        color: var(--text-muted);
+        transition: all 0.2s;
+        font-family: var(--font-body);
+      }
+      .nav-tab:hover,
+      .nav-tab.active {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+      }
+
+      /* ── MAIN ── */
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+
+      section {
+        margin-bottom: 64px;
+      }
+      section.hidden-section {
+        display: none;
+      }
+
+      /* ── SECTION TITLE ── */
+      .section-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 8px;
+        display: block;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.7rem, 3vw, 2.2rem);
+        color: var(--navy);
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.2;
+      }
+      .section-desc {
+        color: var(--text-muted);
+        font-size: 1rem;
+        max-width: 600px;
+        margin-bottom: 36px;
+        font-weight: 300;
+      }
+
+      /* ── CARD ── */
+      .card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        padding: 32px;
+        transition: box-shadow 0.25s, transform 0.25s;
+      }
+      .card:hover {
+        box-shadow: var(--card-shadow-hover);
+        transform: translateY(-2px);
+      }
+
+      /* ── INTRO COMPOUND ── */
+      .intro-equation {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        background: linear-gradient(
+          135deg,
+          var(--navy) 0%,
+          var(--navy-mid) 100%
+        );
+        border-radius: var(--radius);
+        padding: 40px 32px;
+        margin-bottom: 32px;
+      }
+      .eq-word {
+        text-align: center;
+        min-width: 100px;
+      }
+      .eq-emoji {
+        font-size: 2.8rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+      .eq-label {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--white);
+      }
+      .eq-sub {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 4px;
+      }
+      .eq-op {
+        font-size: 2rem;
+        color: var(--amber);
+        font-weight: 900;
+      }
+      .eq-result .eq-label {
+        color: var(--amber);
+        font-size: 1.8rem;
+      }
+      .eq-result .eq-emoji {
+        font-size: 3.4rem;
+      }
+
+      .intro-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+      }
+      .intro-card {
+        background: var(--gray-light);
+        border-radius: 14px;
+        padding: 20px;
+        border-left: 4px solid var(--teal);
+      }
+      .intro-card h4 {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--navy);
+        margin-bottom: 6px;
+      }
+      .intro-card p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 300;
+      }
+
+      /* ── TWO-COL GRID ── */
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      @media (max-width: 768px) {
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ── CHART CARD ── */
+      .chart-wrap {
+        height: 260px;
+        position: relative;
+        margin: 20px 0;
+      }
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        background: var(--gray-light);
+        padding: 5px 12px;
+        border-radius: 50px;
+      }
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ── FORMS TABLE ── */
+      .forms-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+      .forms-table th {
+        background: var(--navy);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 12px 16px;
+        text-align: left;
+      }
+      .forms-table th:first-child {
+        border-radius: 10px 0 0 0;
+      }
+      .forms-table th:last-child {
+        border-radius: 0 10px 0 0;
+      }
+      .forms-table td {
+        padding: 13px 16px;
+        font-size: 0.9rem;
+        border-bottom: 1px solid #f1f0ec;
+      }
+      .forms-table tr:last-child td {
+        border-bottom: none;
+      }
+      .forms-table tr:nth-child(even) td {
+        background: #fafafa;
+      }
+      .forms-table .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .badge-open {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .badge-hyph {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .badge-closed {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      /* ── RULES ── */
+      .rules-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      @media (max-width: 640px) {
+        .rules-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .rule-card {
+        background: var(--navy);
+        color: var(--white);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+      .rule-icon {
+        font-size: 2.4rem;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .rule-title {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--amber);
+      }
+      .rule-text {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.65);
+        margin-bottom: 16px;
+        font-weight: 300;
+      }
+      .rule-box {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        padding: 16px;
+        font-size: 0.88rem;
+      }
+      .rule-box li {
+        list-style: none;
+        margin-bottom: 6px;
+      }
+      .rule-box li:last-child {
+        margin-bottom: 0;
+      }
+      .correct {
+        color: #34d399;
+      }
+      .wrong {
+        color: #f87171;
+        text-decoration: line-through;
+      }
+      .stress-line {
+        margin-bottom: 10px;
+        line-height: 1.8;
+      }
+      .stress-big {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--amber);
+      }
+
+      /* ── SEARCH ── */
+      .search-bar-wrap {
+        position: relative;
+        max-width: 560px;
+        margin-bottom: 28px;
+      }
+      .search-bar {
+        width: 100%;
+        padding: 14px 20px 14px 50px;
+        border: 2px solid #e5e7eb;
+        border-radius: 50px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        background: var(--white);
+        transition: border-color 0.2s;
+        outline: none;
+        color: var(--text);
+      }
+      .search-bar:focus {
+        border-color: var(--navy);
+      }
+      .search-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray-mid);
+        font-size: 1.1rem;
+      }
+      .filter-chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      .chip {
+        padding: 7px 18px;
+        border-radius: 50px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1.5px solid #e5e7eb;
+        background: var(--white);
+        color: var(--text-muted);
+        transition: all 0.18s;
+        font-family: var(--font-body);
+      }
+      .chip.active,
+      .chip:hover {
+        background: var(--teal);
+        color: var(--white);
+        border-color: var(--teal);
+      }
+      .examples-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .example-card {
+        background: var(--white);
+        border-radius: 14px;
+        padding: 18px 20px;
+        border: 1.5px solid #f1f0ec;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.2s;
+        cursor: default;
+      }
+      .example-card:hover {
+        border-color: var(--teal);
+        box-shadow: 0 6px 20px rgba(13, 148, 136, 0.12);
+        transform: translateY(-2px);
+      }
+      .ex-word {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 4px;
+      }
+      .ex-type {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .ex-def {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        font-weight: 300;
+      }
+      .ex-form {
+        font-size: 0.75rem;
+        margin-top: 8px;
+      }
+      .no-results {
+        text-align: center;
+        color: var(--text-muted);
+        padding: 40px 0;
+        font-size: 0.95rem;
+      }
+
+      /* ── FLASHCARDS ── */
+      .flashcards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      .flashcard-wrap {
+        perspective: 800px;
+        height: 160px;
+        cursor: pointer;
+      }
+      .flashcard {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 16px;
+      }
+      .flashcard-wrap:hover .flashcard,
+      .flashcard-wrap.flipped .flashcard {
+        transform: rotateY(180deg);
+      }
+      .fc-front,
+      .fc-back {
+        position: absolute;
+        inset: 0;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+      .fc-front {
+        background: linear-gradient(
+          135deg,
+          var(--navy) 0%,
+          var(--navy-mid) 100%
+        );
+        color: var(--white);
+      }
+      .fc-back {
+        background: linear-gradient(135deg, var(--teal) 0%, #0f766e 100%);
+        color: var(--white);
+        transform: rotateY(180deg);
+      }
+      .fc-word {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-align: center;
+      }
+      .fc-hint {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 8px;
+        letter-spacing: 0.06em;
+      }
+      .fc-def {
+        font-size: 0.88rem;
+        text-align: center;
+        line-height: 1.5;
+        font-weight: 300;
+      }
+      .fc-components {
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 8px;
+        text-align: center;
+      }
+
+      /* ── QUIZ ── */
+      .quiz-wrap {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .quiz-progress {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .quiz-score {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+      .progress-bar {
+        flex: 1;
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 99px;
+        margin: 0 16px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--amber));
+        border-radius: 99px;
+        transition: width 0.4s ease;
+      }
+      .quiz-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        box-shadow: var(--card-shadow);
+        padding: 36px;
+        text-align: center;
+      }
+      .quiz-q-num {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 10px;
+      }
+      .quiz-question {
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+      .quiz-sub {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 28px;
+        font-weight: 300;
+      }
+      .quiz-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      @media (max-width: 500px) {
+        .quiz-options {
+          grid-template-columns: 1fr;
+        }
+      }
+      .quiz-opt {
+        padding: 14px 20px;
+        border-radius: 12px;
+        border: 2px solid #e5e7eb;
+        background: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.18s;
+        color: var(--text);
+      }
+      .quiz-opt:hover:not(:disabled) {
+        border-color: var(--navy);
+        background: #f8f9ff;
+      }
+      .quiz-opt.correct {
+        border-color: #10b981;
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .quiz-opt.wrong {
+        border-color: #ef4444;
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .quiz-opt:disabled {
+        cursor: not-allowed;
+        opacity: 0.8;
+      }
+      .quiz-feedback {
+        font-size: 0.92rem;
+        padding: 12px 20px;
+        border-radius: 10px;
+        margin-bottom: 16px;
+        font-weight: 500;
+        display: none;
+      }
+      .quiz-feedback.show {
+        display: block;
+      }
+      .quiz-feedback.correct-fb {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .quiz-feedback.wrong-fb {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .quiz-next {
+        display: inline-block;
+        background: var(--navy);
+        color: var(--white);
+        border: none;
+        padding: 12px 32px;
+        border-radius: 50px;
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: none;
+      }
+      .quiz-next.show {
+        display: inline-block;
+      }
+      .quiz-next:hover {
+        background: var(--navy-mid);
+      }
+      .quiz-result {
+        text-align: center;
+        padding: 40px 20px;
+        display: none;
+      }
+      .quiz-result.show {
+        display: block;
+      }
+      .result-emoji {
+        font-size: 4rem;
+        margin-bottom: 16px;
+      }
+      .result-title {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        color: var(--navy);
+        margin-bottom: 8px;
+      }
+      .result-score {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--amber);
+        font-family: var(--font-display);
+      }
+      .result-sub {
+        color: var(--text-muted);
+        margin-top: 8px;
+        font-size: 0.95rem;
+      }
+      .result-restart {
+        margin-top: 24px;
+        background: var(--teal);
+        color: var(--white);
+        border: none;
+        padding: 13px 36px;
+        border-radius: 50px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* ── ANIMATE ON SCROLL ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        text-align: center;
+        padding: 32px 24px;
+        font-size: 0.8rem;
+        color: var(--gray-mid);
+        border-top: 1px solid #e5e7eb;
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <div class="header-tag">English Grammar</div>
+        <h1>Compound <span>Nouns</span><br />in English</h1>
+        <p>
+          Master how two words join to build powerful, precise new meanings.
+        </p>
+        <div class="header-stats">
+          <div class="stat">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Writing Forms</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Pattern Types</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">24</div>
+            <div class="stat-label">Examples</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">10</div>
+            <div class="stat-label">Quiz Questions</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAV TABS -->
+    <nav class="nav-tabs" role="navigation" aria-label="Section navigation">
+      <button class="nav-tab active" onclick="showSection('overview')">
+        Overview
+      </button>
+      <button class="nav-tab" onclick="showSection('formation')">
+        Formation
+      </button>
+      <button class="nav-tab" onclick="showSection('examples')">
+        Examples
+      </button>
+      <button class="nav-tab" onclick="showSection('flashcards')">
+        Flashcards
+      </button>
+      <button class="nav-tab" onclick="showSection('quiz')">Quiz</button>
+    </nav>
+
+    <main>
+      <!-- ═══════ OVERVIEW ═══════ -->
+      <section id="section-overview">
+        <span class="section-label reveal">Definition</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          What Is a Compound Noun?
+        </h2>
+        <p class="section-desc reveal reveal-delay-2">
+          A compound noun combines two or more words to express a single,
+          unified idea — often different from the sum of its parts.
+        </p>
+
+        <div class="intro-equation reveal">
+          <div class="eq-word">
+            <span class="eq-emoji">🌧️</span>
+            <div class="eq-label">Rain</div>
+            <div class="eq-sub">water from the sky</div>
+          </div>
+          <span class="eq-op">+</span>
+          <div class="eq-word">
+            <span class="eq-emoji">🏹</span>
+            <div class="eq-label">Bow</div>
+            <div class="eq-sub">an arch shape</div>
+          </div>
+          <span class="eq-op">→</span>
+          <div class="eq-word eq-result">
+            <span class="eq-emoji">🌈</span>
+            <div class="eq-label">Rainbow</div>
+            <div class="eq-sub">a multicolored arc in the sky</div>
+          </div>
+        </div>
+
+        <div class="intro-cards reveal">
+          <div class="intro-card">
+            <h4>🔗 Combined Meaning</h4>
+            <p>
+              The resulting noun carries a new, specific meaning that often
+              can't be guessed from its parts alone.
+            </p>
+          </div>
+          <div class="intro-card" style="border-left-color: var(--amber)">
+            <h4>✍️ Three Written Forms</h4>
+            <p>
+              They can be written as one word, hyphenated, or as two separate
+              words — sometimes all three forms coexist.
+            </p>
+          </div>
+          <div class="intro-card" style="border-left-color: var(--rose)">
+            <h4>🔊 Distinct Stress</h4>
+            <p>
+              Stress falls on the <strong>first</strong> element, distinguishing
+              a compound noun from a noun phrase.
+            </p>
+          </div>
+          <div class="intro-card" style="border-left-color: var(--navy)">
+            <h4>📚 Productive Pattern</h4>
+            <p>
+              English constantly creates new compound nouns — "smartphone",
+              "inbox", "podcast" are all modern examples.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top: 40px">
+          <!-- Writing Forms Table -->
+          <div class="card reveal">
+            <h3
+              style="
+                font-family: var(--font-display);
+                font-size: 1.25rem;
+                color: var(--navy);
+                margin-bottom: 6px;
+              "
+            >
+              The Three Writing Forms
+            </h3>
+            <p
+              style="
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin-bottom: 18px;
+                font-weight: 300;
+              "
+            >
+              Always check a dictionary — the same compound can shift form over
+              time.
+            </p>
+            <table
+              class="forms-table"
+              aria-label="Writing forms of compound nouns"
+            >
+              <thead>
+                <tr>
+                  <th>Form</th>
+                  <th>Examples</th>
+                  <th>Style</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Open</td>
+                  <td>bus stop, ice cream, high school</td>
+                  <td><span class="badge badge-open">Spaced</span></td>
+                </tr>
+                <tr>
+                  <td>Hyphenated</td>
+                  <td>mother-in-law, six-pack, well-being</td>
+                  <td><span class="badge badge-hyph">Hyphen</span></td>
+                </tr>
+                <tr>
+                  <td>Closed</td>
+                  <td>notebook, keyboard, toothpaste</td>
+                  <td><span class="badge badge-closed">Joined</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Key Rules -->
+          <div class="card reveal reveal-delay-1">
+            <h3
+              style="
+                font-family: var(--font-display);
+                font-size: 1.25rem;
+                color: var(--navy);
+                margin-bottom: 18px;
+              "
+            >
+              Key Grammar Rules
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <div>
+                <div
+                  style="
+                    font-weight: 600;
+                    color: var(--navy);
+                    font-size: 0.95rem;
+                    margin-bottom: 8px;
+                  "
+                >
+                  👥 Pluralization
+                </div>
+                <p
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--text-muted);
+                    margin-bottom: 10px;
+                    font-weight: 300;
+                  "
+                >
+                  Add <strong>-s</strong> to the most important (head) noun, not
+                  necessarily the last word.
+                </p>
+                <div
+                  style="
+                    background: var(--gray-light);
+                    border-radius: 10px;
+                    padding: 14px;
+                    font-size: 0.88rem;
+                  "
+                >
+                  <div style="color: #ef4444; margin-bottom: 4px">
+                    ✗ mother-in-<strong>laws</strong>
+                  </div>
+                  <div style="color: #10b981; margin-bottom: 4px">
+                    ✓ <strong>mothers</strong>-in-law
+                  </div>
+                  <div style="color: #10b981">
+                    ✓ <strong>passers</strong>-by &nbsp;·&nbsp;
+                    <strong>editors</strong>-in-chief
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-weight: 600;
+                    color: var(--navy);
+                    font-size: 0.95rem;
+                    margin-bottom: 8px;
+                  "
+                >
+                  🔊 Word Stress
+                </div>
+                <p
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--text-muted);
+                    margin-bottom: 10px;
+                    font-weight: 300;
+                  "
+                >
+                  Stress the <strong>first</strong> word to signal it's a
+                  compound, not a description.
+                </p>
+                <div
+                  style="
+                    background: var(--gray-light);
+                    border-radius: 10px;
+                    padding: 14px;
+                    font-size: 0.88rem;
+                  "
+                >
+                  <div style="margin-bottom: 6px">
+                    <span
+                      style="
+                        color: var(--amber);
+                        font-weight: 700;
+                        font-size: 1rem;
+                      "
+                      >GREEN</span
+                    >house = a building for plants
+                  </div>
+                  <div>
+                    a green
+                    <span
+                      style="
+                        color: var(--rose);
+                        font-weight: 700;
+                        font-size: 1rem;
+                      "
+                      >HOUSE</span
+                    >
+                    = a house painted green
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ FORMATION ═══════ -->
+      <section id="section-formation" class="hidden-section">
+        <span class="section-label reveal">Structure</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          How Are They Formed?
+        </h2>
+        <p class="section-desc reveal reveal-delay-2">
+          Compound nouns are built from many different grammatical combinations.
+          Here are the five most common patterns in everyday English.
+        </p>
+
+        <div class="two-col">
+          <div class="card reveal">
+            <h3
+              style="
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                color: var(--navy);
+                margin-bottom: 4px;
+              "
+            >
+              Pattern Frequency
+            </h3>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 300;
+                margin-bottom: 6px;
+              "
+            >
+              Relative usage across English writing
+            </p>
+            <div class="chart-wrap">
+              <canvas
+                id="combinationsChart"
+                aria-label="Bar chart of compound noun patterns"
+              ></canvas>
+            </div>
+            <div class="chart-legend" id="combLegend"></div>
+          </div>
+
+          <div class="card reveal reveal-delay-1">
+            <h3
+              style="
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                color: var(--navy);
+                margin-bottom: 4px;
+              "
+            >
+              Writing Style Split
+            </h3>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 300;
+                margin-bottom: 6px;
+              "
+            >
+              How compounds are written in modern English
+            </p>
+            <div class="chart-wrap">
+              <canvas
+                id="stylesChart"
+                aria-label="Doughnut chart of compound noun writing styles"
+              ></canvas>
+            </div>
+            <div class="chart-legend" id="styleLegend"></div>
+          </div>
+        </div>
+
+        <!-- Pattern Detail Cards -->
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+          "
+        >
+          <div class="card reveal" style="border-top: 4px solid #0056b3">
+            <div
+              style="
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #0056b3;
+                margin-bottom: 8px;
+              "
+            >
+              Noun + Noun
+            </div>
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                color: var(--navy);
+                margin-bottom: 6px;
+              "
+            >
+              Most Common
+            </div>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 300;
+              "
+            >
+              toothpaste, bedroom, football, sunlight, doorbell
+            </p>
+          </div>
+          <div
+            class="card reveal reveal-delay-1"
+            style="border-top: 4px solid #ff7f50"
+          >
+            <div
+              style="
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #ff7f50;
+                margin-bottom: 8px;
+              "
+            >
+              Adjective + Noun
+            </div>
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                color: var(--navy);
+                margin-bottom: 6px;
+              "
+            >
+              Very Frequent
+            </div>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 300;
+              "
+            >
+              blackboard, full moon, fast food, software, hardware
+            </p>
+          </div>
+          <div
+            class="card reveal reveal-delay-2"
+            style="border-top: 4px solid #20b2aa"
+          >
+            <div
+              style="
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #20b2aa;
+                margin-bottom: 8px;
+              "
+            >
+              Verb(-ing) + Noun
+            </div>
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                color: var(--navy);
+                margin-bottom: 6px;
+              "
+            >
+              Common
+            </div>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 300;
+              "
+            >
+              washing machine, swimming pool, walking stick, dining room
+            </p>
+          </div>
+          <div
+            class="card reveal reveal-delay-3"
+            style="border-top: 4px solid #ffd700"
+          >
+            <div
+              style="
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #b45309;
+                margin-bottom: 8px;
+              "
+            >
+              Noun + Verb(-ing)
+            </div>
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                color: var(--navy);
+                margin-bottom: 6px;
+              "
+            >
+              Moderate
+            </div>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 300;
+              "
+            >
+              sunrise, sunset, daydream, windmill, bookmark
+            </p>
+          </div>
+          <div class="card reveal" style="border-top: 4px solid #1e293b">
+            <div
+              style="
+                font-size: 0.72rem;
+                font-weight: 700;
+                letter-spacing: 0.12em;
+                text-transform: uppercase;
+                color: #475569;
+                margin-bottom: 8px;
+              "
+            >
+              Preposition + Noun
+            </div>
+            <div
+              style="
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                color: var(--navy);
+                margin-bottom: 6px;
+              "
+            >
+              Less Common
+            </div>
+            <p
+              style="
+                font-size: 0.82rem;
+                color: var(--text-muted);
+                font-weight: 300;
+              "
+            >
+              underworld, overture, income, outcome, input
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ EXAMPLES ═══════ -->
+      <section id="section-examples" class="hidden-section">
+        <span class="section-label">Browse</span>
+        <h2 class="section-title">Searchable Examples</h2>
+        <p class="section-desc">
+          Use the search bar or filter by formation type to explore compound
+          nouns.
+        </p>
+
+        <div class="search-bar-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            class="search-bar"
+            type="text"
+            id="searchInput"
+            placeholder="Search compound nouns..."
+            aria-label="Search examples"
+            oninput="filterExamples()"
+          />
+        </div>
+
+        <div class="filter-chips" role="group" aria-label="Filter by type">
+          <button class="chip active" onclick="setFilter('all', this)">
+            All
+          </button>
+          <button class="chip" onclick="setFilter('n+n', this)">
+            Noun + Noun
+          </button>
+          <button class="chip" onclick="setFilter('adj+n', this)">
+            Adj + Noun
+          </button>
+          <button class="chip" onclick="setFilter('v+n', this)">
+            Verb + Noun
+          </button>
+          <button class="chip" onclick="setFilter('n+v', this)">
+            Noun + Verb
+          </button>
+          <button class="chip" onclick="setFilter('prep+n', this)">
+            Prep + Noun
+          </button>
+        </div>
+
+        <div class="examples-grid" id="examplesGrid"></div>
+        <div class="no-results" id="noResults" style="display: none">
+          No examples found. Try a different search term.
+        </div>
+      </section>
+
+      <!-- ═══════ FLASHCARDS ═══════ -->
+      <section id="section-flashcards" class="hidden-section">
+        <span class="section-label">Practice</span>
+        <h2 class="section-title">Flashcards</h2>
+        <p class="section-desc">
+          Hover over (or tap on mobile) each card to reveal the definition and
+          word components.
+        </p>
+
+        <div class="flashcards-grid" id="flashcardsGrid"></div>
+      </section>
+
+      <!-- ═══════ QUIZ ═══════ -->
+      <section id="section-quiz" class="hidden-section">
+        <span class="section-label">Test Yourself</span>
+        <h2 class="section-title">Grammar Quiz</h2>
+        <p class="section-desc">
+          10 questions to test your mastery of compound nouns — patterns,
+          plurals, and forms.
+        </p>
+
+        <div class="quiz-wrap">
+          <div class="quiz-progress" id="quizProgress">
+            <span class="quiz-score" id="quizScoreLabel">Score: 0 / 0</span>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                id="progressFill"
+                style="width: 0%"
+              ></div>
+            </div>
+            <span class="quiz-score" id="quizQLabel">Q 1 / 10</span>
+          </div>
+          <div class="quiz-card" id="quizCard">
+            <div class="quiz-q-num" id="quizQNum">QUESTION 1 OF 10</div>
+            <div class="quiz-question" id="quizQ"></div>
+            <div class="quiz-sub" id="quizSub"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+            <button class="quiz-next" id="quizNext" onclick="nextQuestion()">
+              Next Question →
+            </button>
+          </div>
+          <div class="quiz-result" id="quizResult">
+            <div class="result-emoji" id="resultEmoji">🎉</div>
+            <div class="result-title">Quiz Complete!</div>
+            <div class="result-score" id="resultScore"></div>
+            <div class="result-sub" id="resultSub"></div>
+            <button class="result-restart" onclick="restartQuiz()">
+              Try Again
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Compound Nouns in English &nbsp;·&nbsp; Educational Reference
+        &nbsp;·&nbsp; Built By:Elnni
+      </p>
+    </footer>
+
+    <script>
+      // ─── DATA ───────────────────────────────────────────────────────────────────
+      const EXAMPLES = [
+        {
+          word: "toothpaste",
+          type: "n+n",
+          typeLabel: "Noun+Noun",
+          form: "closed",
+          def: "A paste for cleaning teeth",
+        },
+        {
+          word: "bedroom",
+          type: "n+n",
+          typeLabel: "Noun+Noun",
+          form: "closed",
+          def: "A room used for sleeping",
+        },
+        {
+          word: "football",
+          type: "n+n",
+          typeLabel: "Noun+Noun",
+          form: "closed",
+          def: "A ball used in the sport of football",
+        },
+        {
+          word: "sunlight",
+          type: "n+n",
+          typeLabel: "Noun+Noun",
+          form: "closed",
+          def: "Light from the sun",
+        },
+        {
+          word: "doorbell",
+          type: "n+n",
+          typeLabel: "Noun+Noun",
+          form: "closed",
+          def: "A bell at a door to signal visitors",
+        },
+        {
+          word: "bus stop",
+          type: "n+n",
+          typeLabel: "Noun+Noun",
+          form: "open",
+          def: "A place where buses pick up passengers",
+        },
+        {
+          word: "blackboard",
+          type: "adj+n",
+          typeLabel: "Adj+Noun",
+          form: "closed",
+          def: "A dark board for writing with chalk",
+        },
+        {
+          word: "software",
+          type: "adj+n",
+          typeLabel: "Adj+Noun",
+          form: "closed",
+          def: "Programs and data for a computer",
+        },
+        {
+          word: "hardware",
+          type: "adj+n",
+          typeLabel: "Adj+Noun",
+          form: "closed",
+          def: "Physical computer components",
+        },
+        {
+          word: "fast food",
+          type: "adj+n",
+          typeLabel: "Adj+Noun",
+          form: "open",
+          def: "Quickly prepared restaurant food",
+        },
+        {
+          word: "full moon",
+          type: "adj+n",
+          typeLabel: "Adj+Noun",
+          form: "open",
+          def: "The moon when fully illuminated",
+        },
+        {
+          word: "washing machine",
+          type: "v+n",
+          typeLabel: "Verb+Noun",
+          form: "open",
+          def: "A machine for washing clothes",
+        },
+        {
+          word: "swimming pool",
+          type: "v+n",
+          typeLabel: "Verb+Noun",
+          form: "open",
+          def: "A pool for swimming in",
+        },
+        {
+          word: "walking stick",
+          type: "v+n",
+          typeLabel: "Verb+Noun",
+          form: "open",
+          def: "A stick used as an aid when walking",
+        },
+        {
+          word: "dining room",
+          type: "v+n",
+          typeLabel: "Verb+Noun",
+          form: "open",
+          def: "A room used for eating meals",
+        },
+        {
+          word: "sunrise",
+          type: "n+v",
+          typeLabel: "Noun+Verb",
+          form: "closed",
+          def: "The moment when the sun rises",
+        },
+        {
+          word: "sunset",
+          type: "n+v",
+          typeLabel: "Noun+Verb",
+          form: "closed",
+          def: "The moment when the sun sets",
+        },
+        {
+          word: "daydream",
+          type: "n+v",
+          typeLabel: "Noun+Verb",
+          form: "closed",
+          def: "A pleasant fantasy while awake",
+        },
+        {
+          word: "windmill",
+          type: "n+v",
+          typeLabel: "Noun+Verb",
+          form: "closed",
+          def: "A mill powered by the wind",
+        },
+        {
+          word: "underworld",
+          type: "prep+n",
+          typeLabel: "Prep+Noun",
+          form: "closed",
+          def: "The criminal world; or world of the dead",
+        },
+        {
+          word: "income",
+          type: "prep+n",
+          typeLabel: "Prep+Noun",
+          form: "closed",
+          def: "Money received regularly",
+        },
+        {
+          word: "outcome",
+          type: "prep+n",
+          typeLabel: "Prep+Noun",
+          form: "closed",
+          def: "A result or consequence",
+        },
+        {
+          word: "input",
+          type: "prep+n",
+          typeLabel: "Prep+Noun",
+          form: "closed",
+          def: "Data or contributions that go in",
+        },
+        {
+          word: "output",
+          type: "prep+n",
+          typeLabel: "Prep+Noun",
+          form: "closed",
+          def: "Data or products that come out",
+        },
+      ];
+
+      const TYPE_COLORS = {
+        "n+n": "#0056b3",
+        "adj+n": "#ff7f50",
+        "v+n": "#20b2aa",
+        "n+v": "#d97706",
+        "prep+n": "#1e293b",
+      };
+      const FORM_BADGE = {
+        open: "badge-open",
+        hyphenated: "badge-hyph",
+        closed: "badge-closed",
+      };
+
+      const FLASHCARD_DATA = [
+        {
+          word: "Greenhouse",
+          def: "A glass structure for growing plants",
+          components: "green + house",
+        },
+        {
+          word: "Heartbeat",
+          def: "The rhythmic pumping of the heart",
+          components: "heart + beat",
+        },
+        {
+          word: "Brainstorm",
+          def: "A sudden clever idea; a group idea session",
+          components: "brain + storm",
+        },
+        {
+          word: "Deadline",
+          def: "The latest time something must be done",
+          components: "dead + line",
+        },
+        {
+          word: "Bottleneck",
+          def: "A narrow point that slows a process",
+          components: "bottle + neck",
+        },
+        {
+          word: "Shortcut",
+          def: "A quicker way to reach a goal",
+          components: "short + cut",
+        },
+        {
+          word: "Breakthrough",
+          def: "An important discovery or achievement",
+          components: "break + through",
+        },
+        {
+          word: "Feedback",
+          def: "Responses used to improve performance",
+          components: "feed + back",
+        },
+      ];
+
+      const QUIZ_QUESTIONS = [
+        {
+          q: "Which word is a compound noun?",
+          sub: "Select the option that is a compound noun.",
+          opts: ["quickly", "run", "notebook", "blue"],
+          ans: 2,
+          explain: '"Notebook" = note + book, a classic Noun+Noun compound.',
+        },
+        {
+          q: 'Choose the correct plural of "mother-in-law"',
+          sub: "Remember: pluralise the head noun.",
+          opts: [
+            "mother-in-laws",
+            "mothers-in-laws",
+            "mothers-in-law",
+            "mother-ins-law",
+          ],
+          ans: 2,
+          explain: 'The head noun is "mother", so the -s goes there.',
+        },
+        {
+          q: '"Swimming pool" is formed by…',
+          sub: "Identify the grammatical pattern.",
+          opts: [
+            "Noun + Noun",
+            "Adjective + Noun",
+            "Verb(-ing) + Noun",
+            "Preposition + Noun",
+          ],
+          ans: 2,
+          explain: '"Swimming" is a gerund (verb -ing) + "pool" (noun).',
+        },
+        {
+          q: 'In the compound "greenhouse", which word is stressed?',
+          sub: "Think about how you say it aloud.",
+          opts: ["green", "house", "both equally", "neither"],
+          ans: 0,
+          explain:
+            "Stress the first element: GREEN-house (a structure for plants).",
+        },
+        {
+          q: "Which of these is written in the OPEN form?",
+          sub: "Select the compound written with a space.",
+          opts: ["notebook", "mother-in-law", "bus stop", "keyboard"],
+          ans: 2,
+          explain:
+            '"Bus stop" is written as two separate words — the open form.',
+        },
+        {
+          q: '"Underworld" is an example of which pattern?',
+          sub: "Look at the first element of the compound.",
+          opts: [
+            "Noun + Noun",
+            "Verb + Noun",
+            "Adjective + Noun",
+            "Preposition + Noun",
+          ],
+          ans: 3,
+          explain: '"Under" is a preposition, so it\'s Preposition + Noun.',
+        },
+        {
+          q: 'What is the plural of "passer-by"?',
+          sub: "Apply the pluralisation rule.",
+          opts: ["passer-bys", "passers-by", "passers-bys", "passer-bies"],
+          ans: 1,
+          explain: '"Passer" is the head noun, so it becomes "passers-by".',
+        },
+        {
+          q: 'Which sentence uses "blackboard" correctly?',
+          sub: "Choose the naturally formed compound noun use.",
+          opts: [
+            "She painted a black board.",
+            "He wrote on the blackboard.",
+            "The black board is mine.",
+            "Blackboard is an adjective here.",
+          ],
+          ans: 1,
+          explain:
+            '"Blackboard" as one word is the compound noun meaning a board for writing.',
+        },
+        {
+          q: '"Fast food" is formed by…',
+          sub: "Look at the grammatical categories.",
+          opts: [
+            "Noun + Noun",
+            "Adjective + Noun",
+            "Verb + Noun",
+            "Adverb + Noun",
+          ],
+          ans: 1,
+          explain:
+            '"Fast" (adjective) + "food" (noun) = Adjective + Noun pattern.',
+        },
+        {
+          q: "Which is NOT a compound noun?",
+          sub: "One option is just a regular noun phrase.",
+          opts: ["sunrise", "toothpaste", "a very cold day", "walking stick"],
+          ans: 2,
+          explain:
+            '"A very cold day" is a descriptive noun phrase, not a compound noun.',
+        },
+      ];
+
+      // ─── SECTION SWITCHING ──────────────────────────────────────────────────────
+      function showSection(id) {
+        document.querySelectorAll("main > section").forEach((s) => {
+          s.classList.toggle("hidden-section", s.id !== "section-" + id);
+        });
+        document.querySelectorAll(".nav-tab").forEach((t, i) => {
+          const ids = [
+            "overview",
+            "formation",
+            "examples",
+            "flashcards",
+            "quiz",
+          ];
+          t.classList.toggle("active", ids[i] === id);
+        });
+        if (id === "formation") initCharts();
+        if (id === "examples") initExamples();
+        if (id === "flashcards") initFlashcards();
+        if (id === "quiz") initQuiz();
+        triggerReveal();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ─── REVEAL ANIMATION ───────────────────────────────────────────────────────
+      function triggerReveal() {
+        setTimeout(() => {
+          document.querySelectorAll(".reveal:not(.visible)").forEach((el) => {
+            el.classList.add("visible");
+          });
+        }, 60);
+      }
+
+      // ─── CHARTS ─────────────────────────────────────────────────────────────────
+      let chartsInited = false;
+      function initCharts() {
+        if (chartsInited) return;
+        chartsInited = true;
+
+        const combLabels = [
+          "Noun + Noun",
+          "Adjective + Noun",
+          "Verb(-ing) + Noun",
+          "Noun + Verb",
+          "Preposition + Noun",
+        ];
+        const combColors = [
+          "#0056b3",
+          "#ff7f50",
+          "#20b2aa",
+          "#d97706",
+          "#1e293b",
+        ];
+        const combData = [40, 25, 15, 12, 8];
+
+        new Chart(
+          document.getElementById("combinationsChart").getContext("2d"),
+          {
+            type: "bar",
+            data: {
+              labels: combLabels,
+              datasets: [
+                {
+                  label: "Frequency (%)",
+                  data: combData,
+                  backgroundColor: combColors,
+                  borderRadius: 6,
+                  borderSkipped: false,
+                },
+              ],
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: { label: (i) => ` ~${i.raw}% of compounds` },
+                },
+              },
+              scales: {
+                x: { display: false, grid: { display: false } },
+                y: {
+                  grid: { display: false },
+                  ticks: {
+                    font: { family: "DM Sans", size: 12 },
+                    color: "#6b7280",
+                  },
+                },
+              },
+            },
+          }
+        );
+
+        const legend1 = document.getElementById("combLegend");
+        combLabels.forEach((l, i) => {
+          legend1.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${combColors[i]}"></div>${l}</div>`;
+        });
+
+        const styleLabels = ["Open (spaced)", "Hyphenated", "Closed (solid)"];
+        const styleColors = ["#0056b3", "#20b2aa", "#ff7f50"];
+
+        new Chart(document.getElementById("stylesChart").getContext("2d"), {
+          type: "doughnut",
+          data: {
+            labels: styleLabels,
+            datasets: [
+              {
+                data: [35, 20, 45],
+                backgroundColor: styleColors,
+                borderWidth: 3,
+                borderColor: "#f8f7f4",
+                hoverOffset: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: "65%",
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: { label: (i) => ` ${i.label}: ${i.raw}%` },
+              },
+            },
+          },
+        });
+
+        const legend2 = document.getElementById("styleLegend");
+        styleLabels.forEach((l, i) => {
+          legend2.innerHTML += `<div class="legend-item"><div class="legend-dot" style="background:${styleColors[i]}"></div>${l}</div>`;
+        });
+      }
+
+      // ─── EXAMPLES ───────────────────────────────────────────────────────────────
+      let activeFilter = "all";
+      let examplesInited = false;
+
+      function initExamples() {
+        if (examplesInited) return;
+        examplesInited = true;
+        renderExamples();
+      }
+
+      function setFilter(f, el) {
+        activeFilter = f;
+        document
+          .querySelectorAll(".chip")
+          .forEach((c) => c.classList.remove("active"));
+        el.classList.add("active");
+        filterExamples();
+      }
+
+      function filterExamples() {
+        const q = document.getElementById("searchInput").value.toLowerCase();
+        const filtered = EXAMPLES.filter((e) => {
+          const matchType = activeFilter === "all" || e.type === activeFilter;
+          const matchSearch =
+            e.word.toLowerCase().includes(q) || e.def.toLowerCase().includes(q);
+          return matchType && matchSearch;
+        });
+        renderExamples(filtered);
+      }
+
+      function renderExamples(data = EXAMPLES) {
+        const grid = document.getElementById("examplesGrid");
+        const none = document.getElementById("noResults");
+        if (!data.length) {
+          grid.innerHTML = "";
+          none.style.display = "block";
+          return;
+        }
+        none.style.display = "none";
+        grid.innerHTML = data
+          .map(
+            (e) => `
+    <div class="example-card">
+      <div class="ex-word">${e.word}</div>
+      <div class="ex-type" style="color:${TYPE_COLORS[e.type]}">${
+              e.typeLabel
+            }</div>
+      <div class="ex-def">${e.def}</div>
+      <div class="ex-form"><span class="badge ${FORM_BADGE[e.form]}">${
+              e.form
+            }</span></div>
+    </div>
+  `
+          )
+          .join("");
+      }
+
+      // ─── FLASHCARDS ──────────────────────────────────────────────────────────────
+      let flashInited = false;
+      function initFlashcards() {
+        if (flashInited) return;
+        flashInited = true;
+        const grid = document.getElementById("flashcardsGrid");
+        grid.innerHTML = FLASHCARD_DATA.map(
+          (f, i) => `
+    <div class="flashcard-wrap" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="Flashcard: ${f.word}">
+      <div class="flashcard">
+        <div class="fc-front">
+          <div class="fc-word">${f.word}</div>
+          <div class="fc-hint">Hover / tap to reveal</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-def">${f.def}</div>
+          <div class="fc-components">📦 ${f.components}</div>
+        </div>
+      </div>
+    </div>
+  `
+        ).join("");
+
+        // keyboard support
+        grid.querySelectorAll(".flashcard-wrap").forEach((w) => {
+          w.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ")
+              w.classList.toggle("flipped");
+          });
+        });
+      }
+
+      // ─── QUIZ ────────────────────────────────────────────────────────────────────
+      let qIdx = 0,
+        score = 0,
+        answered = false;
+
+      function initQuiz() {
+        qIdx = 0;
+        score = 0;
+        answered = false;
+        document.getElementById("quizResult").classList.remove("show");
+        document.getElementById("quizCard").style.display = "block";
+        document.getElementById("quizProgress").style.display = "flex";
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = QUIZ_QUESTIONS[qIdx];
+        answered = false;
+        document.getElementById("quizQNum").textContent = `QUESTION ${
+          qIdx + 1
+        } OF ${QUIZ_QUESTIONS.length}`;
+        document.getElementById("quizQ").textContent = q.q;
+        document.getElementById("quizSub").textContent = q.sub;
+        document.getElementById("quizQLabel").textContent = `Q ${qIdx + 1} / ${
+          QUIZ_QUESTIONS.length
+        }`;
+        document.getElementById(
+          "quizScoreLabel"
+        ).textContent = `Score: ${score} / ${qIdx}`;
+        document.getElementById("progressFill").style.width = `${
+          (qIdx / QUIZ_QUESTIONS.length) * 100
+        }%`;
+
+        const fb = document.getElementById("quizFeedback");
+        fb.className = "quiz-feedback";
+        fb.textContent = "";
+
+        const next = document.getElementById("quizNext");
+        next.className = "quiz-next";
+
+        const opts = document.getElementById("quizOptions");
+        opts.innerHTML = q.opts
+          .map(
+            (o, i) => `
+    <button class="quiz-opt" onclick="selectAnswer(${i})" aria-label="Option: ${o}">${o}</button>
+  `
+          )
+          .join("");
+      }
+
+      function selectAnswer(i) {
+        if (answered) return;
+        answered = true;
+        const q = QUIZ_QUESTIONS[qIdx];
+        const opts = document.querySelectorAll(".quiz-opt");
+        opts.forEach((o) => (o.disabled = true));
+        opts[q.ans].classList.add("correct");
+        const fb = document.getElementById("quizFeedback");
+        if (i === q.ans) {
+          score++;
+          opts[i].classList.add("correct");
+          fb.textContent = "✓ Correct! " + q.explain;
+          fb.className = "quiz-feedback correct-fb show";
+        } else {
+          opts[i].classList.add("wrong");
+          fb.textContent = "✗ Not quite. " + q.explain;
+          fb.className = "quiz-feedback wrong-fb show";
+        }
+        document.getElementById(
+          "quizScoreLabel"
+        ).textContent = `Score: ${score} / ${qIdx + 1}`;
+        document.getElementById("quizNext").className = "quiz-next show";
+      }
+
+      function nextQuestion() {
+        qIdx++;
+        if (qIdx >= QUIZ_QUESTIONS.length) {
+          showResult();
+        } else {
+          renderQuestion();
+        }
+      }
+
+      function showResult() {
+        document.getElementById("quizCard").style.display = "none";
+        document.getElementById("quizProgress").style.display = "none";
+        const pct = score / QUIZ_QUESTIONS.length;
+        const emojis =
+          pct === 1 ? "🏆" : pct >= 0.7 ? "🎉" : pct >= 0.5 ? "📚" : "💪";
+        const msgs =
+          pct === 1
+            ? "Perfect score!"
+            : pct >= 0.7
+            ? "Great work!"
+            : pct >= 0.5
+            ? "Good effort!"
+            : "Keep practicing!";
+        document.getElementById("resultEmoji").textContent = emojis;
+        document.getElementById(
+          "resultScore"
+        ).textContent = `${score} / ${QUIZ_QUESTIONS.length}`;
+        document.getElementById("resultSub").textContent =
+          msgs + " Review the flashcards to strengthen your knowledge.";
+        document.getElementById("quizResult").classList.add("show");
+      }
+
+      function restartQuiz() {
+        document.getElementById("quizResult").classList.remove("show");
+        document.getElementById("quizCard").style.display = "block";
+        document.getElementById("quizProgress").style.display = "flex";
+        initQuiz();
+      }
+
+      // ─── INIT ────────────────────────────────────────────────────────────────────
+      document.addEventListener("DOMContentLoaded", () => {
+        triggerReveal();
+
+        // Intersection Observer for remaining reveals
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) e.target.classList.add("visible");
+            });
+          },
+          { threshold: 0.1 }
+        );
+        document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+      });
+    </script>
+  </body>
+</html>
